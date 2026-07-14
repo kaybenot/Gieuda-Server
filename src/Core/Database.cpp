@@ -4,13 +4,18 @@
 Database::Database() : session(nullptr) {
 }
 Database::~Database() {
+    if (session == nullptr) {
+        return;
+    }
+
+    session->close();
     delete session;
 }
 
 void Database::initialize() {
     db_config.initialize("database", toml::table{
         {"host", "localhost"},
-        {"port", "3306"},
+        {"port", "33060"},
         {"user", "admin"},
         {"password", "admin"}
         }
