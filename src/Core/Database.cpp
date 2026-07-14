@@ -10,7 +10,7 @@ Database::~Database() {
 void Database::initialize() {
     db_config.initialize("database", toml::table{
         {"host", "localhost"},
-        {"port", "13009"},
+        {"port", "3306"},
         {"user", "admin"},
         {"password", "admin"}
         }
