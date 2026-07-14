@@ -16,8 +16,8 @@ void Config::save() const {
     config_file.close();
 }
 
-Config::Config(const std::string &name, const toml::table &default_table) {
-    this->name = name;
+void Config::initialize(const std::string &_name, const toml::table &default_table) {
+    name = _name;
 
     try {
         table = toml::parse_file(std::string("config/" + name + ".toml"));

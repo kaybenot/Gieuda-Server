@@ -1,14 +1,8 @@
-﻿#include "Core/Config.hpp"
-#include <iostream>
+﻿#include "Core/Database.hpp"
 
-Config db_config("database", toml::table{
-    {"host", "localhost"},
-    {"port", "13009"},
-    {"user", "admin"},
-    {"password", "admin"}
-});
+Database database;
 
 int main() {
-    std::cout << db_config.get("host") << std::endl;
+    database.initialize();
     return 0;
 }

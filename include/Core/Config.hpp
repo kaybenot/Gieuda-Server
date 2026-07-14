@@ -8,7 +8,7 @@ class Config {
     void save() const;
 
 public:
-    explicit Config(const std::string &name, const toml::table &default_table);
+    void initialize(const std::string &name, const toml::table &default_table);
 
     std::string& get(const std::string &key);
 };
