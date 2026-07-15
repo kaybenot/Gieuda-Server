@@ -65,8 +65,8 @@ bool Database::create_user(const std::string& username, const std::string& passw
              .execute();
 
         return true;
-    } catch (const mysqlx::Error&) {
-        spdlog::warn("Registration failed for {}. User might already exist.", username);
+    } catch (const mysqlx::Error& error) {
+        spdlog::warn("Registration failed: {}.", error.what());
         return false;
     }
 }

@@ -4,7 +4,7 @@ services:
     container_name: database_container
     environment:
       MYSQL_ROOT_PASSWORD: root_password
-      MYSQL_DATABASE: database
+      MYSQL_DATABASE: game_db
       MYSQL_USER: admin
       MYSQL_PASSWORD: admin
     ports:

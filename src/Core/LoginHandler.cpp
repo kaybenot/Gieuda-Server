@@ -5,8 +5,15 @@
 using json = nlohmann::json;
 
 void LoginHandler::register_routes(uWS::App& app) {
+    app.options("/*", [](auto *res, auto *) {
+        res->writeHeader("Access-Control-Allow-Origin", "*");
+        res->writeHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        res->writeHeader("Access-Control-Allow-Headers", "Content-Type");
+        res->end();
+    });
+
     app.post("/login", [this](auto *res, auto *) {
-        res->onAborted([] {});
+        res->onAborted([]() {});
         res->onData([this, res, buffer = std::string()](const std::string_view data, const bool isLast) mutable {
             buffer.append(data.data(), data.length());
             if (isLast) {
@@ -21,13 +28,18 @@ void LoginHandler::register_routes(uWS::App& app) {
                             {"status", "success"},
                             {"token", auth.generate_token(user)}
                         };
+                        res->writeHeader("Access-Control-Allow-Origin", "*");
                         res->end(response.dump());
                         spdlog::info("User {} successfully generated token.", user);
                     } else {
-                        res->writeStatus("401 Unauthorized")->end(R"({"status": "error", "message": "Invalid credentials"})");
+                        res->writeStatus("401 Unauthorized")
+                           ->writeHeader("Access-Control-Allow-Origin", "*")
+                           ->end(R"({"status": "error", "message": "Invalid credentials"})");
                     }
                 } catch (...) {
-                    res->writeStatus("400 Bad Request")->end(R"({"status": "error", "message": "Malformed JSON"})");
+                    res->writeStatus("400 Bad Request")
+                       ->writeHeader("Access-Control-Allow-Origin", "*")
+                       ->end(R"({"status": "error", "message": "Malformed JSON"})");
                 }
             }
         });
@@ -46,18 +58,25 @@ void LoginHandler::register_routes(uWS::App& app) {
                     const std::string pass = json_body.at("password");
 
                     if (user.length() < 3 || pass.length() < 3) {
-                        res->writeStatus("400 Bad Request")->end(R"({"status": "error", "message": "Username and password must be at least 3 characters long"})");
+                        res->writeStatus("400 Bad Request")
+                           ->writeHeader("Access-Control-Allow-Origin", "*")
+                           ->end(R"({"status": "error", "message": "Username and password must be at least 3 characters long"})");
                         return;
                     }
 
                     if (const std::string hashed_pass = auth.hash_password(pass); database.create_user(user, hashed_pass)) {
                         spdlog::info("New user registered: {}", user);
-                        res->end(R"({"status": "success", "message": "User registered successfully"})");
+                        res->writeHeader("Access-Control-Allow-Origin", "*")
+                           ->end(R"({"status": "success", "message": "User registered successfully"})");
                     } else {
-                        res->writeStatus("409 Conflict")->end(R"({"status": "error", "message": "Username already exists"})");
+                        res->writeStatus("409 Conflict")
+                           ->writeHeader("Access-Control-Allow-Origin", "*")
+                           ->end(R"({"status": "error", "message": "Username already exists"})");
                     }
                 } catch (...) {
-                    res->writeStatus("400 Bad Request")->end(R"({"status": "error", "message": "Malformed JSON or missing fields"})");
+                    res->writeStatus("400 Bad Request")
+                       ->writeHeader("Access-Control-Allow-Origin", "*")
+                       ->end(R"({"status": "error", "message": "Malformed JSON or missing fields"})");
                 }
             }
         });

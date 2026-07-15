@@ -7,7 +7,7 @@
 
 class Server {
     Database database;
-    uWS::App app;
+    std::unique_ptr<uWS::App> app;
     Auth auth;
     LoginHandler login_handler;
     GameSocketHandler game_socket_handler;

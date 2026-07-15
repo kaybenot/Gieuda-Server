@@ -5,7 +5,7 @@
 void Server::server_loop() {
     initialize();
 
-    app.run();
+    app->run();
 }
 
 void Server::initialize() {
@@ -14,10 +14,11 @@ void Server::initialize() {
     });
     auth.initialize();
     database.connect();
-    login_handler.register_routes(app);
-    game_socket_handler.register_routes(app);
+    app = std::make_unique<uWS::App>();
+    login_handler.register_routes(*app);
+    game_socket_handler.register_routes(*app);
 
-    app.listen(std::stoi(config.get("game_port")), [this](const auto * listen_socket) {
+    app->listen(std::stoi(config.get("game_port")), [this](const auto * listen_socket) {
         if (listen_socket) {
             spdlog::info("Listening on port {}", config.get("game_port"));
         }
