@@ -22,7 +22,7 @@ void Config::initialize(const std::string &_name, const toml::table &default_tab
     try {
         table = toml::parse_file(std::string("config/" + name + ".toml"));
     }
-    catch (const toml::parse_error& error) {
+    catch (const toml::parse_error& _) {
         table = default_table;
         save();
     }
