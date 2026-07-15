@@ -12,11 +12,12 @@ void Server::initialize() {
     config.initialize("server", toml::table{
         {"game_port", "9001"}
     });
+    auth.initialize();
     database.connect();
     login_handler.register_routes(app);
     game_socket_handler.register_routes(app);
 
-    app.listen(std::stoi(config.get("game_port")), [this](auto* listen_socket) {
+    app.listen(std::stoi(config.get("game_port")), [this](const auto * listen_socket) {
         if (listen_socket) {
             spdlog::info("Listening on port {}", config.get("game_port"));
         }
