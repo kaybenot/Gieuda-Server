@@ -18,7 +18,7 @@ int main() {
 
     try {
         auto custom_sink = std::make_shared<CliSink<std::mutex>>(scheduler);
-        auto logger = std::make_shared<spdlog::logger>("server_logger", custom_sink);
+        auto logger = std::make_shared<spdlog::logger>("", custom_sink);
 
         spdlog::set_default_logger(logger);
         spdlog::flush_on(spdlog::level::info);
