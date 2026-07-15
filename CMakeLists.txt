@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_library(MYSQL_CONNECTOR_LIB NAMES mysqlcppconnx REQUIRED)
 find_package(tomlplusplus CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
+find_package(cli CONFIG REQUIRED)
 
 file(GLOB_RECURSE SOURCES "src/*.cpp")
 
@@ -19,4 +20,5 @@ target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/i
 target_link_libraries(${PROJECT_NAME} PRIVATE
         spdlog::spdlog
         tomlplusplus::tomlplusplus
+        cli::cli
         ${MYSQL_CONNECTOR_LIB})

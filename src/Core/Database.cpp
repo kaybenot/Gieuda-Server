@@ -20,7 +20,7 @@ void Database::initialize() {
         {"password", "admin"}
         }
     );
-    spdlog::debug("Loaded database config.");
+    spdlog::info("Loaded database config.");
 
     try {
         session = new mysqlx::Session(
@@ -29,7 +29,7 @@ void Database::initialize() {
         mysqlx::SessionOption::HOST, db_config.get("host"),
         mysqlx::SessionOption::PORT, db_config.get("port")
     );
-        spdlog::debug("Connected to database.");
+        spdlog::info("Connected to database.");
     }
     catch (const mysqlx::Error& error) {
         spdlog::error("Failed to connect to database: {}", error.what());
