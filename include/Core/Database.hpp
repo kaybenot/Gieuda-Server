@@ -4,11 +4,9 @@
 
 class Database {
     Config db_config;
-    mysqlx::Session* session;
+    std::unique_ptr<mysqlx::Session> session;
 
 public:
-    Database();
-    ~Database();
-
-    void initialize();
+    void connect();
+    void disconnect() const;
 };
